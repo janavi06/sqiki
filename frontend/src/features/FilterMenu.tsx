@@ -1,3 +1,4 @@
+import {MapPin,Stethoscope,BriefcaseBusiness,GraduationCap,Hospital,MapPinned,UserRound,ChevronDown} from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import css from './Practices.module.css';
 
@@ -9,6 +10,8 @@ type Props = {
 };
 
 export default function FilterMenu({ label, options, selected, onChange }: Props) {
+  const Icon = ({ City:MapPin, Department:Stethoscope, Experience:BriefcaseBusiness,
+    Qualification:GraduationCap, Hospital, 'Branch Area':MapPinned, Designation:UserRound } as Record<string,typeof MapPin>)[label] || MapPin;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const root = useRef<HTMLDivElement>(null);
@@ -50,11 +53,10 @@ export default function FilterMenu({ label, options, selected, onChange }: Props
           trigger.current?.focus();
         }
       }}>
-      {label}
-      <button type="button" ref={trigger} aria-expanded={open} aria-controls={open ? id : undefined}
+      <button data-active={selected.size>0} type="button" ref={trigger} aria-expanded={open} aria-controls={open ? id : undefined}
         aria-label={selected.size ? label + ', ' + caption : label}
         onClick={() => { setQuery(''); setOpen(!open); }}>
-        <span>{caption}</span>
+        <Icon size={17} aria-hidden/><span>{caption}</span><ChevronDown size={14} aria-hidden/>
       </button>
       {open && (
         <div className={css.popover} id={id} role="group" aria-label={label + ' options'}>

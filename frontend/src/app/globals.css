@@ -2,15 +2,19 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #272b25;
-  --green: #386535;
-  --line: #dce6e4;
-  --muted: #272b25;
-  --mint: #e2f5ed;
+  --ink: #0b211b;
+  --green: #006043;
+  --line: #c4dfd6;
+  --muted: #38594e;
+  --mint: #dcf3e9;
+  --wash: #e9f8f1;
+  --page: #f1faf6;
+  --action: linear-gradient(#007a55, #005c43);
+  --panel-mint: linear-gradient(115deg, #dcf3e9, #f5fcf9 55%, #e2f6ed);
 }
 body {
   margin: 0;
-  background: #f5f8f7;
+  background: var(--page);
   color: var(--ink);
   font:
     15px/1.55 'Segoe UI',
@@ -31,7 +35,7 @@ button,
 select,
 .pill {
   border-radius: 9px;
-  border: 1px solid #d3e1de;
+  border: 1px solid var(--line);
   background: white;
   padding: 9px 15px;
   cursor: pointer;
@@ -87,7 +91,7 @@ header,
   justify-content: space-between;
 }
 header {
-  background: white;
+  background: var(--panel-mint);
   border-bottom: 1px solid var(--line);
   padding: 0 5%;
   min-height: 76px;
@@ -198,14 +202,14 @@ article {
   flex: 1;
   max-width: 460px;
   border-radius: 9px;
-  border: 1px solid #cbdcd9;
+  border: 1px solid var(--line);
   padding: 0 12px;
   gap: 10px;
   color: var(--muted);
 }
 input {
   padding: 10px 12px;
-  border: 1px solid #cadad8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   min-width: 0;
   width: 100%;
@@ -223,7 +227,7 @@ input {
 .scroll {
   overflow: auto;
   max-height: 66vh;
-  scrollbar-color: #aabfbb #edf4f2;
+  scrollbar-color: #aabfbb var(--wash);
 }
 table {
   border-spacing: 0;
@@ -239,8 +243,8 @@ td {
   background: white;
 }
 th {
-  background: #eef5f3;
-  color: #272b25;
+  background: var(--wash);
+  color: var(--ink);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -292,7 +296,7 @@ td:nth-child(n + 3) {
   overflow-wrap: anywhere;
 }
 tbody tr:hover td {
-  background: #f7fbf9;
+  background: var(--page);
 }
 .person {
   gap: 11px;
@@ -302,7 +306,7 @@ tbody tr:hover td {
   text-decoration: underline;
 }
 .mark {
-  color: #272b25;
+  color: var(--ink);
   padding: 8px;
 }
 .avatar {
@@ -311,21 +315,21 @@ tbody tr:hover td {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #deeee8;
-  color: #272b25;
+  background: var(--mint);
+  color: var(--ink);
   font-size: 12px;
 }
 tr:nth-child(3n + 2) .avatar {
-  background: #eeebfb;
-  color: #67588c;
+  background: var(--mint);
+  color: var(--green);
 }
 tr:nth-child(3n) .avatar {
   background: #ffeed9;
   color: #805326;
 }
 .tag {
-  background: #eef5ff;
-  color: #395b89;
+  background: var(--mint);
+  color: var(--green);
   font-size: 13px;
   padding: 4px 9px;
   border-radius: 6px;
@@ -501,9 +505,9 @@ pre {
   }
 }
 :root {
-  --mint: #38653512;
-  --ink: #272b25;
-  --muted: #272b25;
+  --mint: #00604312;
+  --ink: var(--ink);
+  --muted: var(--ink);
 }
 header {
   position: sticky;
@@ -526,9 +530,9 @@ header {
 .hero {
   justify-content: flex-end;
   background:
-    linear-gradient(90deg, transparent 30%, #e6f7ec 53%, #daf2da),
+    linear-gradient(90deg, transparent 30%, var(--mint) 53%, var(--mint)),
     url('/im.png') left 30% / 74% auto no-repeat,
-    #def3e5;
+    var(--mint);
 }
 .hero div,
 .campus div {
@@ -583,7 +587,7 @@ header {
 }
 .campus {
   background:
-    linear-gradient(90deg, #f0f8ef 36%, transparent 75%),
+    linear-gradient(90deg, var(--wash) 36%, transparent 75%),
     url('/hospital.png') right center / cover;
 }
 .shelf {
@@ -642,13 +646,13 @@ dialog:has(table) {
     background-position: center top;
     background-size: 100% 290px;
     background-repeat: no-repeat;
-    background-color: #e6f7ec;
+    background-color: var(--mint);
   }
   .hero {
-    background-image: linear-gradient(transparent 65%, #e6f7ec), url('/im.png');
+    background-image: linear-gradient(transparent 65%, var(--mint)), url('/im.png');
   }
   .campus {
-    background-image: linear-gradient(transparent 65%, #e6f7ec), url('/hospital.png');
+    background-image: linear-gradient(transparent 65%, var(--mint)), url('/hospital.png');
   }
   .hero div,
   .campus div {
@@ -695,7 +699,7 @@ dialog:has(table) {
 }
 .bio .person {
   font: 600 21px Georgia;
-  color: #272b25;
+  color: var(--ink);
 }
 .cardTop {
   display: grid;
@@ -723,7 +727,7 @@ details select {
 .panel details {
   border-block: 1px solid var(--line);
   padding-top: 16px;
-  background: #f8fbf6;
+  background: var(--page);
 }
 @media (max-width: 800px) {
   .cardTop {
@@ -742,8 +746,8 @@ details select {
 .hero em {font:inherit;color:var(--green)}
 @media(min-width:801px){
   .hero {min-height:clamp(450px,35vw,680px);background:
-    linear-gradient(90deg,transparent 29%,#e8f8ef 51%,#d7f3e4),
-    url('/im.png') left 13% / 94% auto no-repeat,#e8f8ef}
+    linear-gradient(90deg,transparent 29%,var(--mint) 51%,var(--mint)),
+    url('/im.png') left 13% / 94% auto no-repeat,var(--mint)}
   .hero div {width:49%}
   .hero h1 {font-size:clamp(36px,3vw,62px);font-weight:750}
   .hero small {font-size:15px;letter-spacing:.04em}
@@ -769,7 +773,7 @@ body .bio .person{font:550 17px/1.4 system-ui,sans-serif}
 body .intro h1{letter-spacing:-.03em}
 body .finder{margin:clamp(25px,3vw,50px) auto;padding:9px 12px 9px 20px}
 body .finder input{font-size:14px}
-dialog:has(.phoneCard){width:min(426px,92vw);padding:32px clamp(22px,5vw,34px);border:0;border-radius:14px;background:white;color:#171b1a;margin:auto}
+dialog:has(.phoneCard){width:min(426px,92vw);padding:32px clamp(22px,5vw,34px);border:0;border-radius:14px;background:white;color:var(--ink);margin:auto}
 dialog:has(.phoneCard)::backdrop{background:#111b19a1;backdrop-filter:none}
 dialog:has(.phoneCard) .row{align-items:center;flex-wrap:nowrap}
 dialog:has(.phoneCard) .row button{padding:6px;border:0;color:#42494b}
@@ -777,16 +781,16 @@ dialog:has(.phoneCard) h2{font:600 26px/1.25 system-ui,sans-serif;letter-spacing
 .phoneCard{padding:0;display:grid;gap:0;margin:5px 0 0}
 .phoneCard .switchLine{font-size:13px;margin-bottom:26px}
 .switchLine:after{content:'';display:block;width:30px;height:2px;background:#1c2420;margin-top:18px}
-.phoneCard button:not(.primary){background:none;border:0;color:#272b25;padding:0;font-size:13px;font-weight:550}
+.phoneCard button:not(.primary){background:none;border:0;color:var(--ink);padding:0;font-size:13px;font-weight:550}
 .phoneCard button:not(.primary):hover{text-decoration:underline}
-.phoneFields{position:relative;border:1px solid #cdd0d0;background:#fff}
+.phoneFields{position:relative;border:1px solid var(--line);background:#fff}
 .phoneFields label{display:block;margin:0;padding:11px 16px 9px;font-size:11px;font-weight:500;color:#646869}
-.phoneFields label+button+label{border-top:1px solid #cdd0d0}
+.phoneFields label+button+label{border-top:1px solid var(--line)}
 .phoneCard .phoneFields label,.phoneCard .phoneFields input:is(:hover,:focus,:active){outline:none;box-shadow:none;background:#fff}
 .phoneCard .phoneFields input:autofill{box-shadow:inset 0 0 0 100px white}
 .phoneCard .phoneFields label:has(input:focus-visible)>span:first-child{color:#222;font-weight:600}
 .phoneLine{display:flex;align-items:center;gap:13px}
-.phoneLine>span{font-weight:550;font-size:13px;color:#424847;white-space:nowrap;padding-right:14px;border-right:1px solid #dedede}
+.phoneLine>span{font-weight:550;font-size:13px;color:#424847;white-space:nowrap;padding-right:14px;border-right:1px solid var(--line)}
 .phoneFields input{background:#fff;padding:3px 0;border:0;outline:none;width:100%;min-width:0;border-radius:0;font:500 15px/1.5 system-ui,sans-serif;color:#323737}
 .phoneFields input[readonly]{padding-right:45px}
 .phoneFields input[autocomplete=one-time-code]{letter-spacing:.32em}
@@ -794,13 +798,14 @@ dialog:has(.phoneCard) h2{font:600 26px/1.25 system-ui,sans-serif;letter-spacing
 .phoneCard .primary{margin-top:19px;padding:15px;width:100%;border:0;border-radius:0;background:var(--green);color:white;font-weight:600;font-size:13px}
 .phoneCard .primary:hover{background:var(--green)}
 .phoneCard p{font-size:11px;line-height:1.45;margin:7px 0 0;color:#4b4f50}
-.phoneCard strong{color:#171b1a}
+.phoneCard strong{color:var(--ink)}
 .phoneCard .resend{margin-top:16px}
-.phoneCard .savingFor{font-size:12px;color:#272b25;margin-bottom:13px}
+.phoneCard .savingFor{font-size:12px;color:var(--ink);margin-bottom:13px}
 @media(max-width:600px){.phoneFields input{font-size:16px}}
 .finder input[type=search]:focus{outline:none;box-shadow:none}
 
-body .primary,body .primary:hover,body .phoneCard .primary{background:var(--green);color:white}
+body .primary,body .phoneCard .primary{background:var(--action);color:white}
+body .primary:hover,body .phoneCard .primary:hover{background:#004e37;color:white}
 nav a.active,.campus em{color:var(--green)}
 .landing .campus{min-height:clamp(340px,28vw,505px);padding:28px 7%}
 .landing .campus h2{margin:0 0 12px}

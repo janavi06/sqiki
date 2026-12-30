@@ -1,47 +1,47 @@
-.root{--line:#e1e7e3;--green:#32613b;background:#fff;color:#192a21;font:14px/1.5 system-ui,sans-serif;min-height:100dvh}
+.root{background:var(--page);color:var(--ink);font:14px/1.5 system-ui,sans-serif;min-height:100dvh}
 .root main,.head{width:min(94%,1350px);margin:auto}
 .head,.head strong,.head nav,.root a,.root button,.line,.actions,.tools,.pager,.tools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .head{border-bottom:1px solid var(--line);padding:14px 0;gap:24px}
 .head strong{font-size:21px;letter-spacing:-.6px;color:var(--green)}
-.head strong span{font-size:12px;font-weight:500;letter-spacing:0;color:#64746a}
+.head strong span{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .head>button{margin-left:auto}
 .root a{text-decoration:none;color:var(--green);font-weight:550;gap:6px}
-.root nav a{padding:10px 14px;border:0;border-radius:7px;font-size:14px;color:#52615a}
-.root nav a[aria-current],.root nav a:hover{background:#e9f3e9;color:var(--green)}
+.root nav a{padding:10px 14px;border:0;border-radius:7px;font-size:14px;color:var(--muted)}
+.root nav a[aria-current],.root nav a:hover{background:var(--mint);color:var(--green)}
 .root main{padding:28px 0 60px}
 .root h1{font-size:clamp(25px,3vw,32px);font-weight:620;letter-spacing:-1px;margin:22px 0 6px}
 .root h2{font-size:18px;margin:24px 0 14px}
-.root p,.tools>span,.line>span,.pager{color:#596960;font-size:13px}
+.root p,.tools>span,.line>span,.pager{color:var(--muted);font-size:13px}
 .root fieldset{min-width:0;margin:0;border:none;padding:0}
-.root button,.root select,.root input:not([type=checkbox]){margin:0;border:1px solid #d6ded8;border-radius:7px;padding:8px 13px;font-size:13px;background:white;color:#263d31;height:auto;min-height:36px}
+.root button,.root select,.root input:not([type=checkbox]){margin:0;border:1px solid var(--line);border-radius:7px;padding:8px 13px;font-size:13px;background:white;color:var(--ink);height:auto;min-height:36px}
 .root input:not([type=checkbox]){width:min(100%,290px)}
 .root input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--green)}
 .root button{font-weight:550;gap:7px}
-.root button:hover{background:#f3f7f4}
+.root button:hover{background:var(--page)}
 .root .primary{background:var(--green);color:#fff;border-color:var(--green)}
-.root .primary:hover{background:#244c2c}
+.root .primary:hover{background:var(--green)}
 .root .tools{margin:0 0 18px}
 .tools>p,.tools>h2{margin:0}
 .tools>button:last-child,.tools>a:last-child,.line>:last-child{margin-left:auto}
 .tools>button+button:last-child{margin-left:0}
-.root .env{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#356540;font-weight:650}
+.root .env{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green);font-weight:650}
 .root section,.line,.empty,.login,.record{border:1px solid var(--line);border-radius:11px;padding:20px;margin:14px 0;background:white}
 .line{gap:16px}
 .root section .tools:last-child{margin:0}
-.empty{text-align:center;color:#657368;padding:40px}
+.empty{text-align:center;color:var(--muted);padding:40px}
 .table{overflow:auto;border:1px solid var(--line);border-radius:10px}
 .root table{width:100%;font-size:13px;border-collapse:separate}
 .root :is(th,td){padding:12px 14px;background:white;color:inherit;text-align:left;border:none;border-bottom:1px solid var(--line);white-space:nowrap}
-.root th{background:#f6f8f6;font-size:12px;color:#54655b;font-weight:600;position:static}
+.root th{background:var(--page);font-size:12px;color:var(--muted);font-weight:600;position:static}
 .root td p{margin:3px 0 0;font-size:12px}
 .root tr:last-child td{border:none}
-.root tbody tr:hover td{background:#fbfcfb}
+.root tbody tr:hover td{background:var(--page)}
 .root td button{min-height:30px;padding:5px 10px;font-size:12px}
 .actions{gap:6px;min-width:max-content}
-.root .tag{font-size:12px;padding:4px 9px;background:#edf5ec;color:#306039;border-radius:7px;text-transform:capitalize}
+.root .tag{font-size:12px;padding:4px 9px;background:var(--mint);color:var(--green);border-radius:7px;text-transform:capitalize}
 .root [data-status=warning],.root [data-status=completed_with_errors]{background:#fff5dc;color:#865403}
 .root [data-status=error],.root [data-status=failed],.root [role=alert]{background:#fff1ef;color:#972d23}
-.root [role=status]{background:#edf6ee;color:#245632}
+.root [role=status]{background:var(--mint);color:var(--green)}
 .root :is([role=status],[role=alert]){padding:12px 16px;border-radius:8px}
 .pager{justify-content:flex-end;margin-top:15px}
 .root dialog{width:min(96vw,1040px);border:none;padding:24px;background:white;max-height:88dvh;overflow:auto}

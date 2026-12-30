@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { Doctor } from '@/lib/types';
 
-export default function Landing({ rows, error, loading, saved, toggle, busy }: { rows: Doctor[]; error: string; loading:boolean; saved:Doctor[]; toggle:(doctor:Doctor)=>void; busy:boolean }) {
+export default function Landing({ showShortlist, rows, error, loading, saved, toggle, busy }: { showShortlist:boolean; rows: Doctor[]; error: string; loading:boolean; saved:Doctor[]; toggle:(doctor:Doctor)=>void; busy:boolean }) {
   const stories = new Map<string, NonNullable<Doctor['article']>>();
   for (const d of rows) {
     if (d.article?.url.startsWith('https://')) stories.set(d.article.url, d.article);
@@ -14,13 +14,10 @@ export default function Landing({ rows, error, loading, saved, toggle, busy }: {
       <DirectoryHero />
       {error && <p role="alert">{error}</p>}
       <section className={styles.featured} id="featured">
-        <div className={styles.heading}>
-          <Link href="/doctors">View all doctors <ArrowRight size={16}/></Link>
-        </div>
         {loading ? <p role="status">Loading doctors…</p> : !rows.length && !error ?
           <p>There are no doctor profiles available yet.</p> : null}
         {!loading && rows.length > 0 && (
-          <Directory preview rows={rows.slice(0,24)} saved={saved} toggle={toggle} busy={busy}/>
+          <Directory preview showShortlist={showShortlist} rows={rows.slice(0,24)} saved={saved} toggle={toggle} busy={busy}/>
         )}
       </section>
       <section className="campus">

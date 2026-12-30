@@ -1,8 +1,10 @@
+import card from './DoctorCard.module.css';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import FilterMenu from './FilterMenu';
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Heart, Building2, Calendar, GraduationCap, MapPin, Link2, Globe, Phone } from 'lucide-react';
+import Link from "next/link";
+import { Search, SlidersHorizontal, LayoutGrid, List, ArrowRight, Heart, Building2, Calendar, GraduationCap, MapPin, Link2, Globe, ArrowUpRight, Phone } from 'lucide-react';
 import type { Doctor } from '@/lib/types';
 import Dialog from '@/components/Dialog';
 import css from './Practices.module.css';
@@ -71,7 +73,7 @@ function source(d:Doctor, compact=false) {
     {v.sourceName && <span>{!compact && <Link2 size={12}/>}Source: {v.sourceName}</span>}{!compact && website}</div>
 }
 function photo() {
-  return <span className={css.photo}><img src="/doctor-icon.webp" alt="" /></span>;
+  return <span className={css.photo}><img src="/sqiki-avatar.webp" alt="" /></span>;
 }
 const exp=(d:Doctor)=>listText(d.experienceDisplay || d.experienceYears?.toString());
 function listText(value?: string | null) {
@@ -118,9 +120,11 @@ export default function Directory({
   saved,
   toggle,
   busy,
+  showShortlist = false,
   shortlist = false,
   preview = false,
 }: {
+  showShortlist?: boolean;
   shortlist?: boolean;
   preview?: boolean;
   rows: Doctor[];
@@ -258,11 +262,18 @@ export default function Directory({
       </button>
     );
   }
+  const [expanded, setExpanded] = useState(false);
+  const filterCount = Object.values(filters).filter(v=>v?.size).length;
   const visible = shortlist ? data : data.slice((current - 1) * limit, current * limit);
   return (
-    <section ref={directory} style={{scrollMarginTop: 80}} className={css.directory} data-list={!cards}>
+    <section ref={directory} style={{scrollMarginTop: 80}} className={cards ? css.directory + " " + card.directory : css.directory} data-list={!cards}>
       {notice > 0 && <div className={css.notice} role="status">We’re not taking bookings at the moment.</div>}
-      {!shortlist && <div className={css.grid}>
+      {!shortlist && <div className={css.finder}>
+
+        <button type="button" className={css.mobileFilters} aria-expanded={expanded}
+          onClick={()=>setExpanded(!expanded)}><SlidersHorizontal size={16}/>
+          {expanded?'Hide filters':'Filters'}{filterCount ? ' ('+filterCount+')':''}</button>
+        <div className={css.grid} data-expanded={expanded}>
           {[0, 1, 9, 8, 7, 5, 2].map((i) => (
             <FilterMenu key={i} label={labels[i]} options={choices[i]}
               selected={filters[i] ?? new Set<string>()}
@@ -276,41 +287,102 @@ export default function Directory({
               }}
             />
           ))}
-        </div>}
-
-      <form className={css.bar} onSubmit={e=>{e.preventDefault();if(preview)return openDirectory(1);Q(draft);P(1)}}>
-        {shortlist ? <h1 className={css.savedTitle}>My shortlist</h1> : <>
-        <input type="search" placeholder="Doctor Name..." aria-label="Search directory" value={draft}
-          onChange={e=>{setDraft(e.target.value);if(!e.target.value){Q('');P(1)}}}/>
-        <button className={css.green}>Search</button>
-        {(search || Object.values(filters).some(Boolean)) && <button type="button" onClick={()=>{F({});Q('');setDraft('');P(1)}}>Reset</button>}
-        </>}
-        <div><button type="button" aria-pressed={cards} onClick={()=>C(true)}>Cards</button>
-        <button type="button" aria-pressed={!cards} onClick={()=>C(false)}>List</button></div>
-      </form>
+        </div>
+      </div>}
+      <div className={css.bar}>
+        {shortlist ? <h1 className={css.savedTitle}>My shortlist</h1> :
+          preview || showShortlist ? null :
+          <strong>{data.length.toLocaleString('en-IN')} {data.length===1?'doctor':'doctors'}</strong>}
+        {!shortlist && (search || filterCount>0 || draft) && <button type="button" className={css.reset}
+          onClick={()=>{F({});Q('');setDraft('');P(1)}}>Reset</button>}
+        {!shortlist && <form className={css.searchLine} role="search" onSubmit={e=>{
+          e.preventDefault();
+          if(preview) return openDirectory(1);
+          Q(draft); P(1);
+        }}>
+          <Search aria-hidden size={22}/>
+          <input type="search" placeholder="Search by doctor name" aria-label="Search directory" value={draft}
+            onChange={e=>{setDraft(e.target.value);if(!e.target.value){Q('');P(1)}}}/>
+          <button type="submit">Search</button>
+        </form>}
+        <div>
+          <button type="button" aria-pressed={cards} onClick={()=>C(true)}><LayoutGrid size={15}/>Cards</button>
+          <button type="button" aria-pressed={!cards} onClick={()=>C(false)}><List size={16}/>List</button>
+        </div>
+      </div>
+      {!shortlist && (preview || showShortlist) && (
+        <nav className={css.directoryLinks} aria-label="Doctor directory links">
+          {preview && <Link href="/doctors">View all doctors <ArrowRight size={15}/></Link>}
+          {showShortlist && <Link href="/shortlist"><Heart size={15}/>My shortlist ({saved.length})</Link>}
+        </nav>
+      )}
       {cards ? visible.map(d=>{
-        const r=practices(d)[0];
-        return <div className={css.card} key={d.doctorId}>
-          <div className={css.top}>
-            <div className={css.bio}>{photo()}
-              <button className={css.name} onClick={()=>D(d)}>{d.doctorName}</button>
-              <div><span>Designation:</span> {listText(r.designation)}</div>
-              <div><span>Department:</span> {listText(r.department || r.speciality)}</div>
-              <div><span>Branch Name:</span> {r.area || r.branch}</div>
-            </div>
-            <div className={css.right}>
-              <div className={css.info}>
-                <span><Building2/>{d.hospital}</span><span><Calendar/>Experience : {exp(d)}{exp(d)!=='-' && ' Years'}</span>
-                <div><button className={css.green} onClick={()=>setNotice(n => n + 1)}>Book appointment</button>{mark(d)}</div>
+        const rows = practices(d);
+        const r = rows[0];
+        const years = exp(d);
+        const specialty = listText(r?.speciality || d.speciality);
+        const src = d.sources?.[0];
+        const link = src?.sourceUrl?.match(/^https?:\/\/([^/?#\s]+)/i);
+        const hospital = listText(d.hospital);
+        return <div role="article" key={d.doctorId} className={card.frame}>
+          <div className={card.head}>
+            <div className={card.identity}>
+              <img loading="lazy" referrerPolicy="no-referrer" alt=""
+                src={d.photoUrl?.startsWith('https://') ? d.photoUrl : '/sqiki-avatar.webp'}
+                onError={e=>{if(!e.currentTarget.src.endsWith('/sqiki-avatar.webp')) e.currentTarget.src='/sqiki-avatar.webp'}}/>
+              <div>
+                <button className={card.title} onClick={()=>D(d)}>{d.doctorName}</button>
+                {specialty!=='-' && <b>{specialty}</b>}
+                {[r?.department || d.department, r?.designation || d.designation]
+                  .map(value => listText(value)).filter(value => value && value !== '-')
+                  .map((value, index) => <div key={index}>{value}</div>)}
               </div>
-              <h2><GraduationCap/>Educational Qualifications</h2>
-              <div className={css.degree}><span>Course</span><span>Institution</span><span>Year</span></div>
-              <Education d={d}/>
+            </div>
+            <div className={card.facts}>
+              <div><Building2/><strong>{hospital}</strong></div>
+              <div><MapPin/><span>{listText(r?.city)}</span></div>
+              <div><Calendar/><span>{years === '-' ? 'Experience unavailable' : `${years}${/year|yr/i.test(years) ? '' : years === '1' ? ' year' : ' years'} of experience` }</span></div>
+            </div>
+            <div className={card.actions}>
+              <button onClick={()=>setNotice(n=>n+1)}><Calendar/>Book appointment</button>{mark(d)}
             </div>
           </div>
-          <div className={css.lower}><h2><MapPin/>Practice Locations <span>{d.branches.length}</span></h2>
-            <Practices d={d}/></div>
-          {source(d)}
+          <div className={card.panel}>
+            <h2><GraduationCap/>Education &amp; Qualifications</h2>
+            {d.qualifications.length===0 && '-'}
+            {d.qualifications.map((q,i)=>{
+              const course = listText(q.course);
+              const parts = course.match(/^([A-Za-z.]{2,10})\s*\(([^()]+)\)$/);
+              return <div className={card.qualification} key={i}>
+                <div><b data-long={(parts?.[1] || course).length > 12}>{parts?.[1] || course}</b></div>
+                <div>{parts?.[2] || '-'}</div>
+                <div>{listText(q.institution)!=='-' && <Building2/>}{listText(q.institution)}</div>
+                <div>{listText(q.year)!=='-' && <Calendar/>}{listText(q.year)}</div>
+              </div>
+            })}
+          </div>
+          <div className={card.panel}>
+            <h2><MapPin/>Practice Locations ({d.branches.length})</h2>
+            <div className={card.scroll} tabIndex={0} role="region" aria-label="Practice locations">
+              <table>
+                <thead><tr>{['Branch Name','Department','Designation','City','Branch Area','Profile','Appointment Contact No.'].map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
+                <tbody>{rows.map((p,i)=><tr key={i}>
+                  <td data-label="Branch Name"><Building2/>{listText(p.branch)}</td>
+                  <td data-label="Department">{listText(p.department || p.speciality)}</td>
+                  <td data-label="Designation">{listText(p.designation)}</td>
+                  <td data-label="City" title={p.state}>{listText(p.city)}</td>
+                  <td data-label="Branch Area">{listText(p.area)}</td>
+                  <td data-label="Profile">{p.profileUrl && /^https?:[/][/]/i.test(p.profileUrl) ? <a href={p.profileUrl} target="_blank" rel="noreferrer">View profile <ArrowUpRight/></a> : '-'}</td>
+                  <td data-label="Contact">{listText(p.domesticContact)!=='-' && <Phone/>}{phone(listText(p.domesticContact))}
+                    {p.internationalContact && <div>Intl. {phone(p.internationalContact)}</div>}</td>
+                </tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+          <div className={card.credits}>
+            <span><Globe/> Source: {src?.sourceName || hospital}</span>
+            <span><Link2/> Source Link: {link ? <a href={src?.sourceUrl} target="_blank" rel="noreferrer">{link[1]} <ArrowUpRight/></a> : '-'}</span>
+          </div>
         </div>
       }) : <div className={css.wide}>
         <table className={css.list}>

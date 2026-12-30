@@ -155,7 +155,7 @@ export default function VisitorApp({ page }: { page: string }) {
         )}
       </header>
       {page === 'home' ? (
-        <Landing rows={rows} error={error} loading={loading} saved={saved} toggle={toggle} busy={busy || !ready} />
+        <Landing showShortlist={!!user} rows={rows} error={error} loading={loading} saved={saved} toggle={toggle} busy={busy || !ready} />
       ) : (
         <>
         {dir && <div className="landing"><DirectoryHero directory /></div>}
@@ -166,11 +166,6 @@ export default function VisitorApp({ page }: { page: string }) {
                 <ArrowLeft size={15}/>{page === 'profile' ? 'Home' : 'My profile'}
               </Link>
               {page === 'profile' ? <h1>My profile</h1> : (!user || !saved.length) && <h1>My shortlist</h1>}
-            </div>
-          )}
-          {dir && user && (
-            <div className={css.saved}>
-              <Link href="/shortlist"><Heart size={16}/> My shortlist ({saved.length})</Link>
             </div>
           )}
           {error && (
@@ -220,7 +215,7 @@ export default function VisitorApp({ page }: { page: string }) {
               )}
             </section>
           ) : (
-            <Directory rows={rows} saved={saved} toggle={toggle} busy={busy} />
+            <Directory showShortlist={!!user} rows={rows} saved={saved} toggle={toggle} busy={busy} />
           )}
         </main>
         {dir && <div className="landing"><DirectoryFooter /></div>}

@@ -1,27 +1,52 @@
+@font-face {
+  font-family: "Sqiki Geist";
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.hero>div h1 {
+  font: 640 clamp(25px,2.46vw,44px)/1.16 "Sqiki Geist","Segoe UI",sans-serif;
+  letter-spacing: -.044em;
+  color: #182a28;
+  margin: 0 0 14px;
+}
+.hero>div h1 em {
+  display: block;
+  font: italic 400 1.14em/1.18 "Monotype Corsiva", "Apple Chancery", "Z003", "URW Chancery L", Georgia, serif;
+  letter-spacing: -.018em;
+  margin-top: .1em;
+  color: #007052;
+}
+.hero>div>p {
+  font: 420 clamp(14px,1.02vw,16px)/1.55 "Sqiki Geist","Segoe UI",sans-serif;
+  color: #344f48;
+  max-width: 54ch;
+  margin: 0 0 20px;
+}
+@media(max-width:760px){
+  .hero>div h1 {font-size:clamp(21px,6.15vw,29px);margin:10px 0}
+}
 .hero{
-  display:flex;align-items:center;justify-content:flex-end;min-height:clamp(395px,33vw,620px);
+  display:flex;align-items:center;justify-content:flex-end;min-height:clamp(310px,25vw,470px);
   padding:2% 6%;
-  background:linear-gradient(90deg,transparent 30%,#f3f7edd9 58%,#f3f7edfa),url('/hero-doctor.webp') center 35% / cover no-repeat;
+  background:linear-gradient(90deg,transparent 24%,#dcf3e9 50%,#e2f6ed),url('/hero-doctor.webp') left 42% / max(54%,680px) auto no-repeat,#dcf3e9;
 }
 .hero>div{width:49%}
-.hero h1{font-size:clamp(36px,3.35vw,66px);line-height:1.07;letter-spacing:-.045em;margin:20px 0}
-.hero h1 em{font:inherit;color:var(--green)}
-.hero>div p{color:#272b25}
-.featured{width:100%;background:#f8f9fa;padding:26px 0;scroll-margin-top:84px}
+.featured{width:100%;background:var(--page);padding:26px 0;scroll-margin-top:84px}
 .heading,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .heading{width:min(1360px,96%);margin:0 auto 12px;justify-content:flex-end;flex-wrap:wrap}
 .heading a{display:inline-flex;align-items:center;gap:8px;font-weight:650;text-decoration:none}
 .heading a:hover{text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.grid article{display:flex;flex-direction:column;gap:0;flex-wrap:nowrap;margin:0;align-items:stretch;padding:22px;background:linear-gradient(#f1f9f3,white 50%);border:1px solid #d8e7dd;border-radius:18px;box-shadow:0 6px 18px #0b492308;overflow-wrap:anywhere}
-.avatar{position:relative;width:74px;height:74px;border-radius:50%;background:#d9eddf;color:#272b25;display:grid;place-items:center;font:600 23px Georgia;overflow:hidden}
+.grid article{display:flex;flex-direction:column;gap:0;flex-wrap:nowrap;margin:0;align-items:stretch;padding:22px;background:linear-gradient(var(--wash),white 50%);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 18px #0b492308;overflow-wrap:anywhere}
+.avatar{position:relative;width:74px;height:74px;border-radius:50%;background:#dcf3e9;color:var(--ink);display:grid;place-items:center;font:600 23px Georgia;overflow:hidden}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .top button{border-radius:50%;padding:9px;color:var(--green);align-self:flex-start}
 .grid h3{margin:16px 0 3px;font-size:20px;line-height:1.22}
 .grid strong{color:var(--green);font-size:14px;margin-bottom:15px}
-.meta{display:flex;gap:8px;color:#272b25;font-size:14px;margin-bottom:8px}
+.meta{display:flex;gap:8px;color:var(--ink);font-size:14px;margin-bottom:8px}
 .meta svg{flex:none;margin-top:3px}
-.grid article a{margin-top:auto;padding-top:17px;border-top:1px solid #e1ebe4;justify-content:space-between}
+.grid article a{margin-top:auto;padding-top:17px;border-top:1px solid var(--line);justify-content:space-between}
 .grid .meta:last-of-type{margin-bottom:22px}
 .footer{display:block;font-size:16px;background:var(--green);color:#fff;padding:clamp(48px,6vw,100px) 8% 25px}
 .columns{display:grid;grid-template-columns:2.1fr 1fr 1.1fr;gap:36px}
@@ -34,15 +59,13 @@
 .copy{margin-top:54px;border-top:1px solid #ffffff42;padding-top:22px;font-size:13px}
 @media(max-width:1050px){.grid,.columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-.hero{padding:clamp(212px,50vw,298px) 6% 24px;background:linear-gradient(transparent 63%,#e1efe3),url('/hero-doctor.webp') left 35% / cover no-repeat;background-position:left top,left 34%;background-size:100% clamp(230px,54vw,320px),auto clamp(230px,54vw,320px);background-position:left top,left top;background-repeat:no-repeat;background-color:#e1efe3}
+.hero{padding:clamp(165px,39vw,235px) 6% 24px;background:linear-gradient(transparent 63%,#dcf3e9),url('/hero-doctor.webp') left 35% / cover no-repeat;background-position:left top,left 34%;background-size:100% clamp(182px,44vw,250px),auto clamp(182px,44vw,250px);background-position:left top,left top;background-repeat:no-repeat;background-color:#dcf3e9}
 .hero>div{width:100%}
-.hero h1{font-size:clamp(32px,7vw,42px)}
 .featured{padding:24px 0}
 .columns{gap:24px}
 .columns>div:first-child{grid-column:1/-1}
 }
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(29px,2.75vw,44px);font-weight:600;line-height:1.12;letter-spacing:-.04em}
 .grid h3{font-size:17px;font-weight:550}
 .grid strong,.meta,.heading a{font-size:13px}
 .grid strong,.heading a{font-weight:500}
@@ -50,11 +73,18 @@
 .footer,.columns h3,.columns div p{font-size:14px}
 .avatar img{clip-path:circle(46%)} .top .avatar{background:transparent}
 
-.hero>div h1 em{color:#386535;font:italic 500 1.04em/1.14 Georgia,serif;letter-spacing:-.035em}
-.hero>div h1{color:#142f29;font-size:clamp(32px,3.05vw,56px);font-weight:650;line-height:1.12}
-.hero>div>p{color:#374945;line-height:1.6}
-@media(max-width:760px){.hero>div h1{font-size:clamp(27px,6.7vw,34px)}}
-.hero>div h1{margin:12px 0}
-.hero>div p{margin:0 0 18px}
 .footer{color:white}
 @media(max-width:760px){.hero{min-height:0}}
+
+/* Reserve space under the hero copy for the directory panel. */
+.hero {padding-bottom:86px}
+.featured {display:flow-root;padding-top:0;background:var(--page)}
+@media(max-width:760px){.hero{padding-bottom:58px}}
+
+@media(max-width:760px){
+  .hero {
+    background-image:linear-gradient(transparent 68%,#dcf3e9),linear-gradient(90deg,transparent 60%,#dcf3e9 94%),url('/hero-doctor.webp');
+    background-size:100% clamp(182px,44vw,250px),calc(clamp(182px,44vw,250px) * 1.85) clamp(182px,44vw,250px),auto clamp(182px,44vw,250px);
+    background-position:left top;
+  }
+}
